@@ -84,9 +84,9 @@ function render() {
     const percent = percentUsed(used, p.budget)
     const status = usageStatus(percent)
     const badge = {ok:'', warning:'<span class="badge warning">Cerca del límite</span>', over:'<span class="badge over">Presupuesto excedido</span>'}[status]
-    return '<article style="--accent:'+color(p.color)+'"><div class="line"><b class="label">'+escapeHTML(p.name)+'</b>'+actions('project',p)+'</div>'+
+    return '<article style="--accent:'+color(p.color)+'"><div class="line"><b class="label">'+escapeHTML(p.name)+badge+'</b>'+actions('project',p)+'</div>'+
       '<div class="track"><div style="width:'+Math.min(100,percent)+'%"></div></div>'+
-      '<div class="line caption"><span>'+duration(used)+' de '+Number(p.budget)+' h</span><b class="'+(status==='over'?'danger':'')+'">'+percent+' %</b></div></article>'
+      '<div class="line caption"><span>'+duration(used)+' de '+Number(p.budget)+' h · quedan '+duration(remainingMinutes(used,p.budget))+'</span><b class="'+(status==='over'?'danger':'')+'">'+percent+' %</b></div></article>'
   }).join('') || '<p>Crea tu primer proyecto para poder registrar sesiones.</p>'
   renderWeek()
 }
