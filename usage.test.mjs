@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 import {percentUsed, usageStatus, remainingMinutes} from './usage.js'
 
 test('El porcentaje de horas usadas se calcula sobre el presupuesto', () => {
-  assert.equal(percentUsed(30, 10), 5)
-  assert.equal(percentUsed(300, 10), 51)   // ROTO A PROPÓSITO: el valor correcto es 50
+  assert.equal(percentUsed(30, 10), 5)     
+  assert.equal(percentUsed(300, 10), 50)
   assert.equal(percentUsed(600, 10), 100)
-  assert.equal(percentUsed(660, 10), 110)
+  assert.equal(percentUsed(660, 10), 110) 
   assert.equal(percentUsed(0, 10), 0)
-  assert.equal(percentUsed(30, 0), 0)
+  assert.equal(percentUsed(30, 0), 0)      
 })
 
 test('El estado del proyecto cambia a alerta desde el 80 % y a excedido sobre el 100 %', () => {
