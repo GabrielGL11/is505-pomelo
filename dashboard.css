@@ -140,3 +140,6 @@ input[type=color] { padding:3px }
   #stats strong { font-size:16px }
   #proyectos>.line,article>.line { flex-wrap:wrap }
 }
+.badge { font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; white-space:nowrap }
+.badge.warning { background:#fff1d6; color:#8a5a00 }
+.badge.over { background:#fbe3df; color:#9c4436 }
